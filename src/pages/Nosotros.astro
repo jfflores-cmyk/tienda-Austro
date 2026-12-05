@@ -1,0 +1,100 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout>
+  <section class="nosotros-seccion">
+    <div class="nosotros-caja">
+      <span class="etiqueta">Tienda Austro</span>
+      <h1>Nosotros</h1>
+      <p>
+        Somos una tienda dedicada a destacar el talento y las tradiciones de los
+        artesanos del Austro ecuatoriano. Cada pieza refleja historia, oficio y
+        dedicación hecha a mano.
+      </p>
+      <p>
+        Trabajamos cerca de talleres locales para llevar productos auténticos a
+        más personas, cuidando los detalles y valorando el trabajo de quienes
+        dan vida a cada creación.
+      </p>
+    </div>
+
+    <div class="beneficios-grid">
+      <Beneficio
+        icono="✦"
+        titulo="Hecho a mano"
+        texto="Cada pieza es elaborada por artesanos de Sígsig, Chordeleg, Gualaceo y Cuenca."
+      />
+      <Beneficio
+        icono="◈"
+        titulo="Comercio justo"
+        texto="Apoyamos directamente a los talleres locales valorando su tiempo y oficio."
+      />
+      <Beneficio
+        icono="❖"
+        titulo="Identidad cultural"
+        texto="Preservamos técnicas ancestrales en sombreros, cerámica, filigrana y tejidos."
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nosotros-seccion {
+    background-color: #fbf7f0;
+    min-height: 60vh;
+    padding: 3rem 2rem;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .nosotros-caja {
+    max-width: 960px;
+    margin: 0 auto 2rem;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(28, 25, 23, 0.06);
+  }
+
+  .etiqueta {
+    display: inline-block;
+    background-color: #f6e7cf;
+    color: #7c4a1d;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-size: 2rem;
+    color: #1c1917;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    line-height: 1.6;
+    color: #57534e;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  .beneficios-grid {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 850px) {
+    .beneficios-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
