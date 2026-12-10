@@ -1,0 +1,144 @@
+---
+import { artesanos } from "../datos/artesanos.js";
+
+const talleresDestacados = artesanos.slice(0, 3);
+---
+
+<section id="artesanos" class="artesanos-wrapper">
+  <div class="artesanos-header">
+    <span class="artesanos-etiqueta">MANOS QUE CREAN</span>
+    <h2>Nuestros artesanos</h2>
+    <p class="subtitulo">
+      Conoce los talleres del Austro que mantienen vivas nuestras técnicas tradicionales.
+    </p>
+  </div>
+
+  <div class="grid-artesanos">
+    {talleresDestacados.map((taller) => (
+      <article class="tarjeta-taller">
+        <div class="taller-superior">
+          <span class="badge-ciudad">{taller.ciudad}</span>
+
+          <img
+            src={taller.imagen}
+            alt={taller.nombre}
+            class="imagen-taller"
+          />
+        </div>
+
+        <h3 class="nombre-taller">{taller.nombre}</h3>
+        <p class="especialidad-taller">{taller.especialidad}</p>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .artesanos-wrapper {
+    background-color: #fbf7f0;
+    padding: 2.5rem 2rem 3.5rem;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  .artesanos-header {
+    max-width: 1060px;
+    margin: 0 auto 1.75rem;
+  }
+
+  .artesanos-etiqueta {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #9e3d21;
+    margin-bottom: 0.55rem;
+  }
+
+  .artesanos-header h2 {
+    margin: 0 0 0.45rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.35rem;
+    line-height: 1.15;
+    color: #1c1917;
+  }
+
+  .subtitulo {
+    margin: 0;
+    font-size: 0.96rem;
+    color: #57534e;
+  }
+
+  .grid-artesanos {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .tarjeta-taller {
+    background-color: #ffffff;
+    border: 1px solid #ece6dc;
+    border-radius: 14px;
+    padding: 1.35rem 1.45rem 1.5rem;
+    box-shadow: 0 4px 16px rgba(28, 25, 23, 0.04);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .taller-superior {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .badge-ciudad {
+    background-color: #f6e6d4;
+    color: #8f4620;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 0.24rem 0.7rem;
+    border-radius: 999px;
+  }
+
+  .imagen-taller {
+    width: 64px;
+    height: 48px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .nombre-taller {
+    margin: 0 0 0.45rem;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1c1917;
+  }
+
+  .especialidad-taller {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #57534e;
+  }
+
+  @media (max-width: 900px) {
+    .grid-artesanos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .artesanos-header h2 {
+      font-size: 1.9rem;
+    }
+
+    .grid-artesanos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
