@@ -1,110 +1,105 @@
 ---
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
 ---
 
-    <Navbar />
+<Layout title="Contacto — Tienda Austro">
+  <main class="contacto-main">
+    <section class="encabezado-contacto" aria-labelledby="titulo-contacto">
+      <Migas
+        pasos={[
+          { texto: "Inicio", href: "/" },
+          { texto: "Contacto" },
+        ]}
+      />
 
-    <main class="contacto-main">
-      <section class="encabezado-contacto" aria-labelledby="titulo-contacto">
-        <span class="etiqueta-atencion">ATENCIÓN AL CLIENTE</span>
-        <h1 id="titulo-contacto" class="titulo-contacto">Contacto</h1>
-        <h2 class="subtitulo-contacto">
-          ¿Tienes preguntas sobre un producto, un pedido o una entrega? Escríbenos.
-        </h2>
-      </section>
+      <span class="etiqueta-atencion">ATENCIÓN AL CLIENTE</span>
+      <h1 id="titulo-contacto" class="titulo-contacto">Contacto</h1>
+      <h2 class="subtitulo-contacto">
+        ¿Tienes preguntas sobre un producto, un pedido o una entrega? Escríbenos.
+      </h2>
+    </section>
 
-      <section class="seccion-formulario" aria-labelledby="titulo-formulario">
-        <div class="tarjeta-formulario">
-          <h2 id="titulo-formulario" class="titulo-tarjeta">Envíanos un mensaje</h2>
+    <section class="seccion-formulario" aria-labelledby="titulo-formulario">
+      <div class="tarjeta-formulario">
+        <h2 id="titulo-formulario" class="titulo-tarjeta">Envíanos un mensaje</h2>
 
-          <form class="formulario-contacto" action="#" method="post">
-            <div class="fila-dos-campos">
-              <div class="campo-grupo">
-                <label for="nombre" class="etiqueta-campo">Nombre</label>
-                <input
-                  id="nombre"
-                  name="nombre"
-                  type="text"
-                  placeholder="Tu nombre"
-                  class="entrada-texto"
-                  required
-                />
-              </div>
-
-              <div class="campo-grupo">
-                <label for="correo" class="etiqueta-campo">Correo electrónico</label>
-                <input
-                  id="correo"
-                  name="correo"
-                  type="email"
-                  placeholder="nombre@correo.com"
-                  class="entrada-texto"
-                  required
-                />
-              </div>
-            </div>
-
+        <form class="formulario-contacto" action="#" method="post">
+          <div class="fila-dos-campos">
             <div class="campo-grupo">
-              <label for="asunto" class="etiqueta-campo">Asunto</label>
+              <label for="nombre" class="etiqueta-campo">Nombre</label>
               <input
-                id="asunto"
-                name="asunto"
+                id="nombre"
+                name="nombre"
                 type="text"
-                placeholder="¿Sobre qué nos escribes?"
+                placeholder="Tu nombre"
                 class="entrada-texto"
                 required
               />
             </div>
 
             <div class="campo-grupo">
-              <label for="mensaje" class="etiqueta-campo">Mensaje</label>
-              <textarea
-                id="mensaje"
-                name="mensaje"
-                rows="4"
-                placeholder="Cuéntanos cómo podemos ayudarte."
-                class="area-texto"
+              <label for="correo" class="etiqueta-campo">Correo electrónico</label>
+              <input
+                id="correo"
+                name="correo"
+                type="email"
+                placeholder="nombre@correo.com"
+                class="entrada-texto"
                 required
-              ></textarea>
+              />
             </div>
+          </div>
 
-            <button type="submit" class="btn-enviar">Enviar mensaje</button>
-          </form>
-        </div>
-      </section>
+          <div class="campo-grupo">
+            <label for="asunto" class="etiqueta-campo">Asunto</label>
+            <input
+              id="asunto"
+              name="asunto"
+              type="text"
+              placeholder="¿Sobre qué nos escribes?"
+              class="entrada-texto"
+              required
+            />
+          </div>
 
-      <aside class="barra-lateral-info" aria-label="Información sobre tu compra">
-        <span class="etiqueta-lateral">ANTES DE ESCRIBIR</span>
-        <h2 class="titulo-lateral">Sobre tu compra</h2>
+          <div class="campo-grupo">
+            <label for="mensaje" class="etiqueta-campo">Mensaje</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              placeholder="Cuéntanos cómo podemos ayudarte."
+              class="area-texto"
+              required
+            ></textarea>
+          </div>
 
-        <div class="bloque-pregunta">
-          <h3 class="pregunta-compra">¿Dónde entregan?</h3>
-          <p class="respuesta-compra">Realizamos envíos dentro de Cuenca.</p>
-        </div>
+          <button type="submit" class="btn-enviar">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
 
-        <div class="bloque-pregunta sin-borde">
-          <h3 class="pregunta-compra">¿En qué moneda están los precios?</h3>
-          <p class="respuesta-compra">
-            Los precios están en dólares e incluyen el 15 % de IVA.
-          </p>
-        </div>
-      </aside>
-    </main>
+    <aside class="barra-lateral-info" aria-label="Información sobre tu compra">
+      <span class="etiqueta-lateral">ANTES DE ESCRIBIR</span>
+      <h2 class="titulo-lateral">Sobre tu compra</h2>
 
-    <Footer />
+      <div class="bloque-pregunta">
+        <h3 class="pregunta-compra">¿Dónde entregan?</h3>
+        <p class="respuesta-compra">Realizamos envíos dentro de Cuenca.</p>
+      </div>
 
+      <div class="bloque-pregunta sin-borde">
+        <h3 class="pregunta-compra">¿En qué moneda están los precios?</h3>
+        <p class="respuesta-compra">
+          Los precios están en dólares e incluyen el 15 % de IVA.
+        </p>
+      </div>
+    </aside>
+  </main>
+</Layout>
 
 <style>
-  body {
-    margin: 0;
-    padding: 0;
-    background-color: #fbf7f0;
-    color: #1c1917;
-    font-family: system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
-  }
-
   .contacto-main {
     max-width: 1120px;
     margin: 0 auto;
@@ -116,6 +111,8 @@ import Footer from "../components/Footer.astro";
       "formulario lateral";
     gap: 24px 32px;
     align-items: start;
+    color: #1c1917;
+    font-family: system-ui, -apple-system, sans-serif;
   }
 
   .encabezado-contacto {

@@ -1,186 +1,259 @@
 ---
-import Navbar from "../components/Navbar.astro";
-import Footer from "../components/Footer.astro";
-import { productos } from "../datos/productos.js";
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+import {
+  artesanos,
+  categorias,
+  productos,
+  type Artesano,
+  type Producto,
+} from "../datos/data";
 
-const categorias = [
-  "Sombreros",
-  "Cerámica",
-  "Accesorios",
-  "Textiles",
-  "Calzado",
-  "Decoración",
-  "Hogar",
-];
+const normalizarSlug = (texto: string) =>
+  texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Catálogo — Tienda Austro</title>
-  </head>
-  <body>
-    <Navbar />
+<Layout title="Catálogo — Tienda Austro">
+  <main class="catalogo-page">
+    <Migas
+      pasos={[
+        { texto: "Inicio", href: "/" },
+        { texto: "Catálogo" },
+      ]}
+    />
 
-    <main class="catalogo-main">
-      <aside class="sidebar">
-        <span class="etiqueta-superior">TIENDA AUSTRO</span>
-        <h1 class="titulo-pagina">Catálogo</h1>
-        <p class="descripcion-pagina">
+    <div class="catalogo-layout">
+      <aside class="sidebar-catalogo" aria-label="Filtros del catálogo">
+        <span class="etiqueta-tienda">TIENDA AUSTRO</span>
+        <h1 class="titulo-catalogo">Catálogo</h1>
+        <p class="descripcion-catalogo">
           Artesanías del sur del Ecuador, hechas a mano con materiales de la región.
         </p>
 
-        <button
-          type="button"
-          class="btn-todos activo"
-          data-categoria="todas"
-        >
+        <button type="button" id="btn-todos" class="btn-todos activa" data-categoria="todas">
           Todos los productos
         </button>
 
-        <p id="contador-productos" class="contador">
-          {productos.length} productos
+        <p id="contador-productos" class="contador-productos">
+          {productos.length} {productos.length === 1 ? "producto" : "productos"}
         </p>
 
-        <h2 class="titulo-categorias">Categorías</h2>
-        <ul class="lista-categorias">
-          {categorias.map((categoria) => (
-            <li>
-              <button
-                type="button"
-                class="btn-categoria"
-                data-categoria={categoria}
-              >
-                {categoria}
-              </button>
-            </li>
-          ))}
-        </ul>
+        <section id="lista-categorias" class="bloque-categorias">
+          <h2 class="titulo-categorias">Categorías</h2>
+          <ul class="lista-categorias">
+            {categorias.map((cat) => (
+              <li>
+                <button
+                  type="button"
+                  class="item-categoria"
+                  data-categoria={cat.slug}
+                >
+                  <span>{cat.nombre}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="bloque-artesanos-sidebar" aria-label="Acceso rápido a artesanos">
+          <h2 class="titulo-categorias">Artesanos</h2>
+          <ul class="lista-artesanos-sidebar">
+            {artesanos.map((artesano: Artesano) => (
+              <li>
+                <a href={`/artesano/${artesano.id}`} class="enlace-artesano-sidebar">
+                  <span>{artesano.nombre}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </aside>
 
-      <section class="grid-catalogo" aria-label="Listado de productos">
-        {productos.map((producto) => (
-          <article
-            class="tarjeta-producto"
-            data-categoria={producto.categoria}
-          >
-            <div class="caja-imagen">
-              <img
-                src={producto.imagen}
-                alt={producto.nombre}
-                class="img-producto"
-              />
+      <div class="contenido-principal">
+        <section class="grid-productos" aria-label="Productos">
+          {productos.map((producto: Producto) => {
+            const slugCat = normalizarSlug(producto.categoria);
+            return (
+              <article class="tarjeta-producto" data-producto-categoria={slugCat}>
+                <a href={`/producto/${producto.id}`} class="enlace-producto">
+                  <div class="caja-imagen">
+                    <img src={producto.imagen} alt={producto.nombre} class="img-producto" />
+                  </div>
+                  <div class="cuerpo-producto">
+                    <span class="badge-categoria">{producto.categoria}</span>
+                    <h2 class="nombre-producto">{producto.nombre}</h2>
+                    <p class="desc-producto">{producto.descripcion}</p>
+                  </div>
+                </a>
+
+                <div class="pie-producto">
+                  <strong class="precio-producto">${Number(producto.precio).toFixed(2)}</strong>
+                  <button
+                    type="button"
+                    class="btn-agregar"
+                    data-agregar-id={producto.id}
+                  >
+                    Agregar
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+
+        <section id="artesanos" class="seccion-artesanos" aria-labelledby="titulo-artesanos">
+          <div class="cabecera-artesanos">
+            <div>
+              <span class="etiqueta-tienda">TALLERES LOCALES</span>
+              <h2 id="titulo-artesanos" class="titulo-seccion">Artesanos del Austro</h2>
             </div>
+            <a href="/Artesanos" class="ver-todos-artesanos">Ver todos →</a>
+          </div>
 
-            <div class="cuerpo-tarjeta">
-              <span class="badge-cat">{producto.categoria}</span>
-              <h3 class="nombre-prod">{producto.nombre}</h3>
-              <p class="desc-prod">{producto.descripcion}</p>
-
-              <div class="pie-prod">
-                <strong class="precio-prod">
-                  ${Number(producto.precio).toFixed(2)}
-                </strong>
-                <button type="button" class="btn-agregar">Agregar</button>
-              </div>
-            </div>
-          </article>
-        ))}
-      </section>
-    </main>
-
-    <Footer />
-  </body>
-</html>
+          <div class="grid-artesanos">
+            {artesanos.map((artesano: Artesano) => (
+              <article class="tarjeta-artesano">
+                <a href={`/artesano/${artesano.id}`} class="enlace-artesano">
+                  <div class="caja-artesano">
+                    <img
+                      src={artesano.imagen}
+                      alt={artesano.nombre}
+                      class="img-artesano"
+                    />
+                  </div>
+                  <div class="cuerpo-artesano">
+                    <span class="badge-ciudad">{artesano.ciudad}</span>
+                    <h3 class="nombre-artesano">{artesano.nombre}</h3>
+                    <p class="desc-artesano">{artesano.especialidad}</p>
+                    <span class="accion-artesano">Ver taller →</span>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</Layout>
 
 <script>
-  const botonesFiltro = document.querySelectorAll<HTMLElement>("[data-categoria]");
-  const tarjetas = document.querySelectorAll<HTMLElement>(".tarjeta-producto");
+  const btnTodos = document.getElementById("btn-todos");
+  const botonesCategoria = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("#lista-categorias .item-categoria[data-categoria]")
+  );
+  const tarjetas = Array.from(
+    document.querySelectorAll<HTMLElement>(".tarjeta-producto[data-producto-categoria]")
+  );
   const contador = document.getElementById("contador-productos");
 
-  function filtrarProductos(categoriaSeleccionada: string) {
-    const catFiltro = categoriaSeleccionada.trim().toLowerCase();
+  function filtrarCatalogo(slug: string, actualizarUrl = true) {
+    const slugValido = slug || "todas";
     let visibles = 0;
 
-    for (let i = 0; i < tarjetas.length; i++) {
-      const tarjeta = tarjetas[i];
-      const catTarjeta = (tarjeta.dataset.categoria || "").trim().toLowerCase();
-      if (catFiltro === "todas" || catTarjeta === catFiltro) {
-        tarjeta.style.display = "flex";
-        visibles = visibles + 1;
-      } else {
-        tarjeta.style.display = "none";
-      }
-    }
+    btnTodos?.classList.toggle("activa", slugValido === "todas");
+
+    botonesCategoria.forEach((btn) => {
+      btn.classList.toggle("activa", btn.dataset.categoria === slugValido);
+    });
+
+    tarjetas.forEach((card) => {
+      const catCard = card.dataset.productoCategoria || "";
+      const mostrar = slugValido === "todas" || catCard === slugValido;
+      card.style.display = mostrar ? "" : "none";
+      if (mostrar) visibles += 1;
+    });
 
     if (contador) {
-      if (visibles === 1) {
-        contador.textContent = "1 producto";
-      } else {
-        contador.textContent = visibles + " productos";
-      }
+      contador.textContent = `${visibles} ${visibles === 1 ? "producto" : "productos"}`;
     }
 
-    for (let j = 0; j < botonesFiltro.length; j++) {
-      const btn = botonesFiltro[j];
-      const catBtn = (btn.dataset.categoria || "").trim().toLowerCase();
-      if (catBtn === catFiltro) {
-        btn.classList.add("activo");
+    if (actualizarUrl) {
+      const url = new URL(window.location.href);
+      if (slugValido === "todas") {
+        url.searchParams.delete("categoria");
       } else {
-        btn.classList.remove("activo");
+        url.searchParams.set("categoria", slugValido);
       }
+      const hash = slugValido === "todas" ? "" : "#lista-categorias";
+      window.history.replaceState({}, "", `${url.pathname}${url.search}${hash}`);
     }
   }
 
-  for (let k = 0; k < botonesFiltro.length; k++) {
-    const boton = botonesFiltro[k];
-    boton.addEventListener("click", function () {
-      const categoria = boton.dataset.categoria || "todas";
-      filtrarProductos(categoria);
+  btnTodos?.addEventListener("click", () => {
+    filtrarCatalogo("todas");
+  });
+
+  botonesCategoria.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filtrarCatalogo(btn.dataset.categoria || "todas");
     });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>("[data-agregar-id]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.agregarId;
+      window.dispatchEvent(new CustomEvent("carrito:agregar", { detail: { id } }));
+    });
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const categoriaInicial = params.get("categoria");
+  if (categoriaInicial) {
+    filtrarCatalogo(categoriaInicial, false);
+    const bloque = document.getElementById("lista-categorias");
+    bloque?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 </script>
 
 <style>
-  body {
-    margin: 0;
-    padding: 0;
+  .catalogo-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 28px 64px;
     background-color: #fbf7f0;
-    color: #1c1917;
+    color: #26221e;
     font-family: system-ui, -apple-system, sans-serif;
   }
 
-  .catalogo-main {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 40px 32px 64px;
+  .catalogo-layout {
     display: grid;
-    grid-template-columns: 245px minmax(0, 1fr);
-    gap: 36px;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 32px;
     align-items: start;
   }
 
-  .etiqueta-superior {
+  .sidebar-catalogo {
+    position: sticky;
+    top: 24px;
+  }
+
+  .etiqueta-tienda {
     display: inline-block;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
-    color: #a84221;
-    margin-bottom: 8px;
+    color: #b84a2d;
+    margin-bottom: 6px;
   }
 
-  .titulo-pagina {
+  .titulo-catalogo {
     margin: 0 0 10px;
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 36px;
+    font-size: 38px;
     line-height: 1.1;
-    color: #1c1917;
+    color: #26221e;
   }
 
-  .descripcion-pagina {
+  .descripcion-catalogo {
     margin: 0 0 20px;
     font-size: 14px;
     line-height: 21px;
@@ -188,84 +261,115 @@ const categorias = [
   }
 
   .btn-todos {
-    background-color: #f6e6d4;
-    color: #8f4620;
-    border: none;
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 12px;
-    font-weight: 600;
+    border: 0;
     cursor: pointer;
-    margin-bottom: 12px;
+    background-color: #f3e6d3;
+    color: #26221e;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    margin-bottom: 14px;
   }
 
-  .btn-todos:hover {
-    background-color: #efd7bd;
+  .btn-todos.activa {
+    background-color: #b84a2d;
+    color: #ffffff;
   }
 
-  .contador {
+  .contador-productos {
     margin: 0 0 24px;
     font-size: 13px;
-    color: #78716c;
+    color: #6b645c;
+  }
+
+  .bloque-categorias,
+  .bloque-artesanos-sidebar {
+    border-top: 1px solid #e7dfd3;
+    padding-top: 18px;
+    margin-top: 18px;
   }
 
   .titulo-categorias {
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     font-size: 15px;
     font-weight: 700;
-    color: #1c1917;
+    color: #26221e;
   }
 
-  .lista-categorias {
+  .lista-categorias,
+  .lista-artesanos-sidebar {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
   }
 
-  .btn-categoria {
-    background: none;
-    border: none;
-    padding: 4px 8px;
-    border-radius: 6px;
-    font-size: 14px;
-    color: #4d4840;
+  .item-categoria,
+  .enlace-artesano-sidebar {
+    width: 100%;
+    border: 0;
+    background: transparent;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #26221e;
+    text-decoration: none;
     text-align: left;
+    box-sizing: border-box;
   }
 
-  .btn-categoria:hover,
-  .btn-categoria.activo {
-    color: #a84221;
+  .item-categoria:hover,
+  .item-categoria.activa,
+  .enlace-artesano-sidebar:hover {
+    background-color: #f3e6d3;
+    color: #983920;
     font-weight: 600;
-    background-color: #f5ede0;
   }
 
-  .grid-catalogo {
+  .contenido-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .grid-productos {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
+    gap: 24px;
   }
 
   .tarjeta-producto {
     background-color: #ffffff;
     border: 1px solid #ece6dc;
-    border-radius: 16px;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 6px 20px rgba(28, 25, 23, 0.04);
     display: flex;
     flex-direction: column;
+    box-shadow: 0 8px 22px rgba(38, 34, 30, 0.04);
+  }
+
+  .enlace-producto {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
   }
 
   .caja-imagen {
-    height: 215px;
+    height: 220px;
     background-color: #f5ebd8;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 18px;
+    padding: 20px;
   }
 
   .img-producto {
@@ -275,75 +379,179 @@ const categorias = [
     display: block;
   }
 
-  .cuerpo-tarjeta {
-    padding: 18px 20px 20px;
-    display: flex;
-    flex-direction: column;
+  .cuerpo-producto {
+    padding: 18px 20px 8px;
     flex: 1;
   }
 
-  .badge-cat {
-    align-self: flex-start;
+  .badge-categoria {
+    display: inline-block;
     background-color: #f6e7cf;
     color: #8f4620;
     font-size: 11px;
     font-weight: 600;
     padding: 3px 10px;
     border-radius: 999px;
-    margin-bottom: 9px;
+    margin-bottom: 10px;
   }
 
-  .nombre-prod {
+  .nombre-producto {
     margin: 0 0 6px;
-    font-size: 17px;
+    font-size: 18px;
     font-weight: 700;
-    color: #1c1917;
+    color: #26221e;
   }
 
-  .desc-prod {
-    margin: 0 0 18px;
+  .desc-producto {
+    margin: 0;
     font-size: 13px;
-    line-height: 19px;
+    line-height: 20px;
     color: #57534e;
-    flex: 1;
   }
 
-  .pie-prod {
+  .pie-producto {
+    padding: 12px 20px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
   }
 
-  .precio-prod {
-    font-size: 18px;
+  .precio-producto {
+    font-size: 19px;
     font-weight: 700;
-    color: #a84221;
+    color: #983920;
   }
 
   .btn-agregar {
-    background-color: #a84221;
+    border: 0;
+    cursor: pointer;
+    background-color: #983920;
     color: #ffffff;
-    border: none;
-    border-radius: 999px;
-    padding: 7px 17px;
     font-size: 13px;
     font-weight: 600;
-    cursor: pointer;
+    padding: 9px 18px;
+    border-radius: 999px;
   }
 
   .btn-agregar:hover {
-    background-color: #8b3519;
+    background-color: #b84a2d;
   }
 
-  @media (max-width: 860px) {
-    .catalogo-main {
+  .seccion-artesanos {
+    border-top: 1px solid #e7dfd3;
+    padding-top: 32px;
+  }
+
+  .cabecera-artesanos {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .titulo-seccion {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 28px;
+    color: #26221e;
+  }
+
+  .ver-todos-artesanos {
+    text-decoration: none;
+    color: #983920;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .grid-artesanos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .tarjeta-artesano {
+    background-color: #ffffff;
+    border: 1px solid #ece6dc;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(38, 34, 30, 0.04);
+  }
+
+  .enlace-artesano {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .caja-artesano {
+    height: 150px;
+    background-color: #f5ebd8;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .img-artesano {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .cuerpo-artesano {
+    padding: 16px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .badge-ciudad {
+    align-self: flex-start;
+    background-color: #f6e7cf;
+    color: #b84a2d;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .nombre-artesano {
+    margin: 0;
+    font-size: 16px;
+    color: #26221e;
+  }
+
+  .desc-artesano {
+    margin: 0;
+    font-size: 13px;
+    line-height: 19px;
+    color: #57534e;
+    flex: 1;
+  }
+
+  .accion-artesano {
+    font-size: 13px;
+    font-weight: 700;
+    color: #983920;
+  }
+
+  @media (max-width: 900px) {
+    .catalogo-layout {
       grid-template-columns: 1fr;
     }
-  }
 
-  @media (max-width: 600px) {
-    .grid-catalogo {
+    .sidebar-catalogo {
+      position: static;
+    }
+
+    .grid-productos,
+    .grid-artesanos {
       grid-template-columns: 1fr;
     }
   }

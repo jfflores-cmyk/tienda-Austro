@@ -1,11 +1,126 @@
-<div>
-  <footer style="margin-top: auto; background-color: #26221e; color: #f5f3ef; padding: 26px 32px; text-align: center; border-bottom-left-radius: 24px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.7;">
-    <p style="margin: 0; font-size: 13px;">
-      Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca
-    </p>
-    <p style="margin: 4px 0 0; font-size: 12px; color: #d6d1c7;">
-      © 2026 Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano
-    </p>
-  </footer>
+---
+import { categorias } from "../datos/data";
+const anioActual = new Date().getFullYear();
+---
 
-</div>
+<footer class="footer-austro">
+  <div class="contenedor-footer">
+    <div class="col-footer">
+      <h3 class="marca-footer">Tienda Austro</h3>
+      <p class="desc-footer">
+        Artesanías hechas a mano en Cuenca, Sígsig, Chordeleg y Gualaceo.
+        Conectamos el trabajo de talleres locales con tu hogar.
+      </p>
+    </div>
+
+    <div class="col-footer">
+      <h4 class="titulo-col">Navegación</h4>
+      <ul class="lista-enlaces">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/Catalogo">Catálogo</a></li>
+        <li><a href="/Nosotros">Nosotros</a></li>
+        <li><a href="/Contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <div class="col-footer">
+      <h4 class="titulo-col">Categorías</h4>
+      <ul class="lista-enlaces">
+        {categorias.slice(0, 8).map((cat) => (
+          <li>
+            <a href={`/Catalogo?categoria=${cat.slug}#lista-categorias`}>
+              {cat.nombre}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="barra-inferior">
+    <p>© {anioActual} Tienda Austro. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<style>
+  .footer-austro {
+    background-color: #26221e;
+    color: #fbf7f0;
+    padding: 48px 28px 24px;
+    font-family: system-ui, -apple-system, sans-serif;
+    margin-top: 48px;
+  }
+
+  .contenedor-footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(251, 247, 240, 0.14);
+  }
+
+  .marca-footer {
+    margin: 0 0 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 24px;
+    color: #fbf7f0;
+  }
+
+  .desc-footer {
+    margin: 0;
+    font-size: 14px;
+    line-height: 22px;
+    color: #d6cfc5;
+    max-width: 340px;
+  }
+
+  .titulo-col {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #b84a2d;
+  }
+
+  .lista-enlaces {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lista-enlaces a {
+    color: #e7dfd3;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  .lista-enlaces a:hover {
+    color: #b84a2d;
+  }
+
+  .barra-inferior {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding-top: 20px;
+    text-align: center;
+    font-size: 13px;
+    color: #b5ada3;
+  }
+
+  .barra-inferior p {
+    margin: 0;
+  }
+
+  @media (max-width: 768px) {
+    .contenedor-footer {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>
